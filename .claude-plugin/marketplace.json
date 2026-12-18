@@ -1,0 +1,29 @@
+{
+  "name": "harness-plugins",
+  "owner": { "name": "Brian Huang" },
+  "metadata": {
+    "description": "Harness skills for discussing specs, implementing plans, and reviewing work, plus a /start router."
+  },
+  "plugins": [
+    {
+      "name": "router",
+      "source": "./router",
+      "description": "Thin entry point: /start recommends which harness skill fits your demand."
+    },
+    {
+      "name": "spec",
+      "source": "./spec",
+      "description": "Domain discussion and spec: interview, reframe, sharpen, then write spec and tickets."
+    },
+    {
+      "name": "implement",
+      "source": "./implement",
+      "description": "Implement plans: verification skills, TDD, handoff, explain."
+    },
+    {
+      "name": "review",
+      "source": "./review",
+      "description": "Review and improvement: correct, retro, codify, deepen."
+    }
+  ]
+}

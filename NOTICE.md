@@ -1,0 +1,60 @@
+# Notice
+
+Most skills in this repository are unmodified copies of third-party work,
+licensed under the MIT License. The `router` plugin is original.
+
+## Upstream sources
+
+| Upstream | Copyright | Pinned commit |
+| --- | --- | --- |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | (c) 2026 Matt Pocock | `349eb107553f051004ac8fb48323ba4e0e804193` |
+| [backnotprop/pstack](https://github.com/backnotprop/pstack), mirror of [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack) | (c) 2026 Lauren Tan | `9e96163f882f3d9450a116ad7567c189a986ac3a` |
+
+## Skill origins
+
+- mattpocock/skills: `grill` (from `grill-me`, `grilling`), `spec` (from
+  `to-spec`), `tickets` (from `to-tickets`), `handoff`, `tdd`, `deepen`
+  (from `improve-codebase-architecture`), `retro`
+- pstack: `restate` (from `in-your-own-words`), `reframe`, `sharpen`,
+  `explain` (from `bro`), `verifier` (from `create-verification-skill`),
+  `correct`, `codify` (from `no-prose`)
+- Local changes: `tdd` adds `disable-model-invocation: true` to its
+  frontmatter. Skills marked "from" are renamed; `grill` merges the
+  `grill-me` wrapper into `grilling`. All other copies are unmodified.
+- original: `start` (plugin `router`)
+
+## License text
+
+Both upstreams use the same MIT terms, shown once per copyright holder.
+
+### Matt Pocock
+
+MIT License
+
+Copyright (c) 2026 Matt Pocock
+
+### Lauren Tan
+
+MIT License
+
+Copyright (c) 2026 Lauren Tan
+
+### Terms (apply to both)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

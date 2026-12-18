@@ -1,0 +1,8 @@
+{
+  "name": "spec",
+  "version": "0.1.0",
+  "description": "Domain discussion and spec: interview, reframe, sharpen, then write spec and tickets.",
+  "author": {
+    "name": "Brian Huang"
+  }
+}
