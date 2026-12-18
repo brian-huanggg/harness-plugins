@@ -1,6 +1,6 @@
 {
   "name": "@johnnyboy11234/harness-plugins",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Claude Code harness plugin marketplace: /start router, spec, implement, review",
   "license": "MIT",
   "author": "Brian Huang",
