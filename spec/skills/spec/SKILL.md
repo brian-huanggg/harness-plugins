@@ -1,12 +1,18 @@
 ---
 name: spec
-description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
+description: "Turn the current conversation into a spec and publish it to the project tracker (beads, GitHub, or local files): no interview, just synthesis of what you've already discussed."
 disable-model-invocation: true
 ---
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+## Tracker
+
+Pick the tracker in this order:
+
+1. **Beads**: `.beads/` exists in the repo and `bd` is on PATH.
+2. **Tracker named in context**: GitHub, Linear, or local files, as the user or project docs specify.
+3. Neither: ask the user which tracker to use.
 
 ## Process
 
@@ -16,7 +22,10 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+3. Write the spec using the template below, then publish it to the tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+
+- **Beads**: `bd create --type=epic --title="<spec title>" --labels=ready-for-agent --description="<spec body>"`. Report the new issue id to the user. Do NOT run `bd dolt push`, `git commit`, or `git push`; tell the user to sync when ready.
+- **Other trackers**: publish the spec as one issue (or one file) using the tracker's own commands.
 
 <spec-template>
 
