@@ -32,6 +32,7 @@ Pick by what the user wants to get out of the skill.
 | `retro` | run a retrospective on the session and improve the agent's environment |
 | `codify` | replace enforceable prose rules with code, types, lints, tests; prune the rest |
 | `deepen` | find architecture deepening opportunities, see an HTML report, then grill on one |
+| `blast-radius` | find what a change could break outside the diff, and prove the one safety fact by running code |
 
 ## Output
 
