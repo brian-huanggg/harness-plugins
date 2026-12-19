@@ -1,0 +1,6 @@
+# fork (relative to tools/plugins/harness-plugins)	upstream (relative to vendor/plugins)
+review/skills/retro/SKILL.md	mattpocock-skills/skills/engineering/retro/SKILL.md
+review/skills/correct/SKILL.md	pstack/skills/correct/SKILL.md
+spec/skills/reframe/SKILL.md	pstack/skills/reframe/SKILL.md
+spec/skills/sharpen/SKILL.md	pstack/skills/sharpen/SKILL.md
+implement/skills/handoff/SKILL.md	mattpocock-skills/skills/productivity/handoff/SKILL.md

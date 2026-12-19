@@ -20,7 +20,8 @@ licensed under the MIT License. The `router` plugin is original.
   `correct`, `codify` (from `no-prose`)
 - Local changes: `tdd` adds `disable-model-invocation: true` to its
   frontmatter. Skills marked "from" are renamed; `grill` merges the
-  `grill-me` wrapper into `grilling`. All other copies are unmodified.
+  `grill-me` wrapper into `grilling`. Each skill's `agents/openai.yaml`
+  (Codex UI metadata) was removed. All other copies are unmodified.
 - original: `start` (plugin `router`)
 
 ## License text
