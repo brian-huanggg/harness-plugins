@@ -24,6 +24,7 @@ Pick by what the user wants to get out of the skill.
 | `spec` | turn the conversation so far into a spec in the issue tracker, no interview |
 | `tickets` | split a plan or spec into tickets with blocking edges, published to the tracker |
 | `tdd` | build a feature or fix a bug test-first (red-green-refactor) |
+| `frontend-design` | design or restyle UI with a distinctive visual direction instead of templated defaults |
 | `verifier` | give a repo a project-local skill that drives the app like a user to prove behavior |
 | `handoff` | compact the conversation into a document another agent can pick up |
 | `explain` | get the agent's last message restated in plain language, no jargon |

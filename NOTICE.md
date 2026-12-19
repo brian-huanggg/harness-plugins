@@ -1,13 +1,15 @@
 # Notice
 
-Most skills in this repository are unmodified copies of third-party work,
-licensed under the MIT License. The `router` plugin is original.
+Most skills in this repository are copies of third-party work, mostly
+unmodified. All are licensed under the MIT License except `frontend-design`,
+which is licensed under Apache-2.0. The `router` plugin is original.
 
 ## Upstream sources
 
 | Upstream | Copyright | Pinned commit |
 | --- | --- | --- |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | (c) 2026 Matt Pocock | `349eb107553f051004ac8fb48323ba4e0e804193` |
+| [anthropics/skills](https://github.com/anthropics/skills) | (c) Anthropic, PBC; Apache-2.0, see `implement/skills/frontend-design/LICENSE.txt` | `c82f95bc9d46711013adb11f692bcd915f559ce0` |
 | [backnotprop/pstack](https://github.com/backnotprop/pstack), mirror of [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack) | (c) 2026 Lauren Tan | `9e96163f882f3d9450a116ad7567c189a986ac3a` |
 
 ## Skill origins
@@ -18,15 +20,20 @@ licensed under the MIT License. The `router` plugin is original.
 - pstack: `restate` (from `in-your-own-words`), `reframe`, `sharpen`,
   `explain` (from `bro`), `verifier` (from `create-verification-skill`),
   `correct`, `codify` (from `no-prose`)
-- Local changes: `tdd` adds `disable-model-invocation: true` to its
-  frontmatter. Skills marked "from" are renamed; `grill` merges the
+- Local changes: `tdd` and `frontend-design` add
+  `disable-model-invocation: true` to their frontmatter (`frontend-design`
+  is the Apache-2.0 modification notice). Skills marked "from" are renamed;
+  `grill` merges the
   `grill-me` wrapper into `grilling`. Each skill's `agents/openai.yaml`
   (Codex UI metadata) was removed. All other copies are unmodified.
+- anthropics/skills (via `vendor/plugins/anthropic-plugins`):
+  `frontend-design`
 - original: `start` (plugin `router`)
 
 ## License text
 
-Both upstreams use the same MIT terms, shown once per copyright holder.
+The mattpocock and pstack upstreams use the same MIT terms, shown once per
+copyright holder. `frontend-design` keeps its own Apache-2.0 `LICENSE.txt`.
 
 ### Matt Pocock
 

@@ -18,7 +18,7 @@
     {
       "name": "implement",
       "source": "./implement",
-      "description": "Implement plans: verification skills, TDD, handoff, explain."
+      "description": "Implement plans: verification skills, TDD, handoff, explain, frontend design."
     },
     {
       "name": "review",
