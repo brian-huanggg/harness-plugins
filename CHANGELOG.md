@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.3.0](https://github.com/brian-huanggg/Workspace/compare/harness-plugins-v0.2.0...harness-plugins-v0.3.0) (2026-12-19)
+
+
+### Features
+
+* **config-harness-plugins:** add blast-radius ([#39](https://github.com/brian-huanggg/Workspace/issues/39)) ([d4d49e3](https://github.com/brian-huanggg/Workspace/commit/d4d49e3d3331702165716dff1acebdfb1b399d94))
+* **config-harness-plugins:** add frontend-design ([8995a29](https://github.com/brian-huanggg/Workspace/commit/8995a29ab2252a2ecbe2d9099e4cce700c47a9a4))
+* **config-harness-plugins:** add frontend-design ([5033f0d](https://github.com/brian-huanggg/Workspace/commit/5033f0df275aaae98f099eabba6b1df0d1098c08))
+
 ## [0.2.0](https://github.com/brian-huanggg/Workspace/compare/harness-plugins-v0.1.0...harness-plugins-v0.2.0) (2026-12-19)
 
 
