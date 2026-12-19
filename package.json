@@ -4,7 +4,12 @@
   "description": "Claude Code harness plugin marketplace: /start router, spec, implement, review",
   "license": "MIT",
   "author": "Brian Huang",
-  "keywords": ["claude-code", "plugins", "skills", "marketplace"],
+  "keywords": [
+    "claude-code",
+    "plugins",
+    "skills",
+    "marketplace"
+  ],
   "files": [
     ".claude-plugin",
     "router",
