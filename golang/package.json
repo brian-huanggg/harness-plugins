@@ -1,0 +1,26 @@
+{
+  "name": "@johnnyboy11234/harness-golang",
+  "version": "0.2.1",
+  "description": "Claude Code plugin: Go guidance and enforcement (Google style, Uber gap-fills)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brian-huanggg/Workspace.git",
+    "directory": "tools/plugins/harness-plugins/golang"
+  },
+  "author": "Brian Huang",
+  "keywords": [
+    "claude-code",
+    "plugins",
+    "skills",
+    "golang",
+    "marketplace"
+  ],
+  "files": [
+    "golang",
+    "NOTICE.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

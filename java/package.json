@@ -1,0 +1,27 @@
+{
+  "name": "@johnnyboy11234/harness-java",
+  "version": "0.0.0",
+  "description": "Claude Code plugin: Java and Spring Boot guidance and enforcement (Google Java Style, Effective Java gap-fills)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brian-huanggg/Workspace.git",
+    "directory": "tools/plugins/harness-plugins/java"
+  },
+  "author": "Brian Huang",
+  "keywords": [
+    "claude-code",
+    "plugins",
+    "skills",
+    "java",
+    "spring",
+    "marketplace"
+  ],
+  "files": [
+    "java",
+    "NOTICE.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,8 @@
+// Package main is a lint fixture.
+package main
+
+import "errors"
+
+var errBad = errors.New("bad thing")
+
+func main() { println(errBad.Error()) }

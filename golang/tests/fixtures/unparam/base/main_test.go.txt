@@ -1,0 +1,9 @@
+package main
+
+import "testing"
+
+func TestF(t *testing.T) {
+	if f(1, 3)+f(2, 4) == 0 {
+		t.Fatal("zero")
+	}
+}

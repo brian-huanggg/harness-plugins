@@ -1,0 +1,6 @@
+// Package main is a lint fixture.
+package main
+
+func init() {}
+
+func main() {}

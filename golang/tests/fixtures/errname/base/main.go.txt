@@ -1,0 +1,8 @@
+// Package main is a lint fixture.
+package main
+
+type FooError struct{}
+
+func (FooError) Error() string { return "foo" }
+
+func main() { var e error = FooError{}; _ = e }

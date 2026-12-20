@@ -1,0 +1,28 @@
+{
+  "name": "@johnnyboy11234/harness-plugins",
+  "version": "0.3.0",
+  "description": "Claude Code harness plugins: /start router, spec, implement, review",
+  "license": "MIT",
+  "author": "Brian Huang",
+  "keywords": [
+    "claude-code",
+    "plugins",
+    "skills",
+    "marketplace"
+  ],
+  "files": [
+    "router",
+    "spec",
+    "implement",
+    "review",
+    "NOTICE.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brian-huanggg/Workspace.git",
+    "directory": "tools/plugins/harness-plugins/core"
+  }
+}

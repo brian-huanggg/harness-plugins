@@ -1,0 +1,78 @@
+# Bundled golangci-lint config for the golang plugin (golangci-lint v2).
+# Used only when the repo has no golangci-lint config of its own.
+# Run /golang:bootstrap to copy it into a repo on purpose.
+version: "2"
+
+linters:
+  default: none
+  enable:
+    # Uber baseline
+    - errcheck
+    - govet
+    - staticcheck
+    - revive
+    # Correctness
+    - errorlint
+    - nilerr
+    - bodyclose
+    - noctx
+    - contextcheck
+    - exhaustive
+    - gosec
+    # Uber rules
+    - gochecknoglobals
+    - gochecknoinits
+    - forbidigo
+    # Google rules
+    - depguard
+    - errname
+    - thelper
+    - tparallel
+    # Hygiene
+    - gocritic
+    - unparam
+    - usestdlibvars
+    - copyloopvar
+    - intrange
+    - nolintlint
+  settings:
+    forbidigo:
+      forbid:
+        - pattern: ^os\.Exit$
+          msg: do not exit outside main; return an error instead
+        - pattern: ^log\.Fatal(f|ln)?$
+          msg: do not exit outside main; return an error instead
+        - pattern: ^panic$
+          msg: do not panic; return an error instead
+    depguard:
+      rules:
+        main:
+          deny:
+            - pkg: github.com/stretchr/testify
+              desc: use the standard testing package with go-cmp (Google Go style)
+            - pkg: github.com/pkg/errors
+              desc: use the standard errors package and fmt.Errorf with %w
+            - pkg: io/ioutil
+              desc: deprecated; use io and os
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+  exclusions:
+    rules:
+      # main packages may exit and hold process-level state.
+      - path: (^|/)main\.go$
+        linters:
+          - forbidigo
+      - path: (^|/)cmd/
+        linters:
+          - forbidigo
+      # Tests may use globals, table helpers and panics.
+      - path: _test\.go$
+        linters:
+          - gochecknoglobals
+          - forbidigo
+
+formatters:
+  enable:
+    - gofmt
+    - goimports

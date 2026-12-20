@@ -1,0 +1,9 @@
+package main
+
+import "testing"
+
+func prep(t *testing.T) {
+	t.Log("x")
+}
+
+func TestX(t *testing.T) { prep(t) }

@@ -1,0 +1,21 @@
+// Package main is a lint fixture.
+package main
+
+type color int
+
+const (
+	red color = iota
+	blue
+)
+
+func f(c color) string {
+	switch c {
+	case red:
+		return "r"
+	case blue:
+		return "b"
+	}
+	return ""
+}
+
+func main() { println(f(red)) }

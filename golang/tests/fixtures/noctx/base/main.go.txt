@@ -1,0 +1,13 @@
+// Package main is a lint fixture.
+package main
+
+import (
+	"context"
+	"net/http"
+)
+
+func f(ctx context.Context) (*http.Request, error) {
+	return http.NewRequestWithContext(ctx, http.MethodGet, "http://x", nil)
+}
+
+func main() { _, _ = f(context.Background()) }

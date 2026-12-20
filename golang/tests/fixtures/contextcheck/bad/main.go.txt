@@ -1,0 +1,15 @@
+// Package main is a lint fixture.
+package main
+
+import "context"
+
+func g(ctx context.Context) { _ = ctx }
+
+func h() { g(context.Background()) }
+
+func f(ctx context.Context) {
+	_ = ctx
+	h()
+}
+
+func main() { f(context.Background()) }

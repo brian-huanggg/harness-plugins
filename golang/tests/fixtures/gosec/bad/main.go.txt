@@ -1,0 +1,8 @@
+// Package main is a lint fixture.
+package main
+
+import "os"
+
+func main() {
+	_ = os.WriteFile("f", nil, 0o777)
+}

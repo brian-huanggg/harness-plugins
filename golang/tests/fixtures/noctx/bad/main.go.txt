@@ -1,0 +1,10 @@
+// Package main is a lint fixture.
+package main
+
+import "net/http"
+
+func f() (*http.Request, error) {
+	return http.NewRequest(http.MethodGet, "http://x", nil)
+}
+
+func main() { _, _ = f() }

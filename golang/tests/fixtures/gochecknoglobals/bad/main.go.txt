@@ -1,0 +1,6 @@
+// Package main is a lint fixture.
+package main
+
+var counter = 1
+
+func main() { counter++ }

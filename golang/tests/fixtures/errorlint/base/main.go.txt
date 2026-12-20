@@ -1,0 +1,12 @@
+// Package main is a lint fixture.
+package main
+
+import (
+	"errors"
+	"io"
+)
+
+func main() {
+	var err error
+	println(errors.Is(err, io.EOF))
+}

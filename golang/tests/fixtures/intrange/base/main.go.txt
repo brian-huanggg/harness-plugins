@@ -1,0 +1,8 @@
+// Package main is a lint fixture.
+package main
+
+func main() {
+	for i := range 3 {
+		println(i)
+	}
+}

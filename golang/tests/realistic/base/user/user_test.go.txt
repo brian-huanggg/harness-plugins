@@ -1,0 +1,47 @@
+package user_test
+
+import (
+	"context"
+	"net/http"
+	"net/http/httptest"
+	"testing"
+	"time"
+
+	"example.com/m/user"
+)
+
+type fakeStore map[string]user.User
+
+func (f fakeStore) Get(_ context.Context, id string) (user.User, error) {
+	u, ok := f[id]
+	if !ok {
+		return user.User{}, user.ErrNotFound
+	}
+	return u, nil
+}
+
+func TestHandler(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name string
+		url  string
+		want int
+	}{
+		{name: "found", url: "/users?id=1", want: http.StatusOK},
+		{name: "missing", url: "/users?id=2", want: http.StatusNotFound},
+		{name: "empty id", url: "/users", want: http.StatusNotFound},
+	}
+	h := user.NewHandler(fakeStore{"1": {ID: "1", Name: "ann"}}, time.Second)
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			req := httptest.NewRequestWithContext(context.Background(), http.MethodGet, tt.url, nil)
+			rec := httptest.NewRecorder()
+			h.ServeHTTP(rec, req)
+			if rec.Code != tt.want {
+				t.Fatalf("status = %d, want %d", rec.Code, tt.want)
+			}
+		})
+	}
+}

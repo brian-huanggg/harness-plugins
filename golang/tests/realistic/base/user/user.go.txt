@@ -1,0 +1,68 @@
+// Package user serves a tiny user lookup API.
+package user
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"net/http"
+	"time"
+)
+
+// ErrNotFound reports that a user does not exist.
+var ErrNotFound = errors.New("user not found")
+
+// User is a stored user.
+type User struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+}
+
+// Store looks users up by id.
+type Store interface {
+	Get(ctx context.Context, id string) (User, error)
+}
+
+// Handler serves GET /users?id=<id>.
+type Handler struct {
+	store   Store
+	timeout time.Duration
+}
+
+// NewHandler returns a Handler backed by store.
+func NewHandler(store Store, timeout time.Duration) *Handler {
+	return &Handler{store: store, timeout: timeout}
+}
+
+// ServeHTTP implements http.Handler.
+func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	ctx, cancel := context.WithTimeout(r.Context(), h.timeout)
+	defer cancel()
+
+	u, err := h.lookup(ctx, r.URL.Query().Get("id"))
+	switch {
+	case errors.Is(err, ErrNotFound):
+		http.Error(w, "not found", http.StatusNotFound)
+		return
+	case err != nil:
+		http.Error(w, "internal error", http.StatusInternalServerError)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	if err := json.NewEncoder(w).Encode(u); err != nil {
+		http.Error(w, "encode failed", http.StatusInternalServerError)
+	}
+}
+
+func (h *Handler) lookup(ctx context.Context, id string) (User, error) {
+	if id == "" {
+		return User{}, fmt.Errorf("lookup: empty id: %w", ErrNotFound)
+	}
+	u, err := h.store.Get(ctx, id)
+	if err != nil {
+		return User{}, fmt.Errorf("lookup %q: %w", id, err)
+	}
+	return u, nil
+}

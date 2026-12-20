@@ -1,0 +1,8 @@
+package main
+
+import "testing"
+
+func TestY(t *testing.T) {
+	t.Parallel()
+	t.Run("a", func(t *testing.T) { t.Log("x") })
+}

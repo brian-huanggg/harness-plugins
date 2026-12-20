@@ -1,0 +1,6 @@
+// Package main is a lint fixture.
+package main
+
+import "io/ioutil"
+
+func main() { _, _ = ioutil.ReadFile("x") }

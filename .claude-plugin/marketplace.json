@@ -1,29 +1,41 @@
 {
   "name": "harness-plugins",
-  "owner": { "name": "Brian Huang" },
+  "owner": {
+    "name": "Brian Huang"
+  },
   "metadata": {
-    "description": "Harness skills for discussing specs, implementing plans, and reviewing work, plus a /start router."
+    "description": "Harness plugins for Claude Code: workflow skills (spec, implement, review, router) plus Go and Java guidance and enforcement."
   },
   "plugins": [
     {
       "name": "router",
-      "source": "./router",
+      "source": "./core/router",
       "description": "Thin entry point: /start recommends which harness skill fits your demand."
     },
     {
       "name": "spec",
-      "source": "./spec",
+      "source": "./core/spec",
       "description": "Domain discussion and spec: interview, reframe, sharpen, then write spec and tickets."
     },
     {
       "name": "implement",
-      "source": "./implement",
+      "source": "./core/implement",
       "description": "Implement plans: verification skills, TDD, handoff, explain, frontend design."
     },
     {
       "name": "review",
-      "source": "./review",
+      "source": "./core/review",
       "description": "Review and improvement: correct, retro, codify, deepen, blast-radius."
+    },
+    {
+      "name": "golang",
+      "source": "./golang/golang",
+      "description": "Go skill (naming, errors, concurrency, testing, API design, patterns) plus golangci-lint format and lint hooks."
+    },
+    {
+      "name": "java",
+      "source": "./java/java",
+      "description": "Java and Spring skills (naming, classes, exceptions, nulls, collections, concurrency, testing, API design, patterns, Spring Boot) plus google-java-format, Checkstyle and PMD hooks."
     }
   ]
 }

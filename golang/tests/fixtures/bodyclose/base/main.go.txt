@@ -1,0 +1,22 @@
+// Package main is a lint fixture.
+package main
+
+import (
+	"context"
+	"net/http"
+)
+
+func f(ctx context.Context) error {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "http://x", nil)
+	if err != nil {
+		return err
+	}
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = resp.Body.Close() }()
+	return nil
+}
+
+func main() { _ = f }

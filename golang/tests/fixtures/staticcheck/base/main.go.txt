@@ -1,0 +1,6 @@
+// Package main is a lint fixture.
+package main
+
+import "strings"
+
+func main() { println(strings.ToUpper("x")) }
