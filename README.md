@@ -10,8 +10,9 @@ install only the plugins you want.
 
 ## Plugins
 
-Plugins are grouped into three release units. Each unit has its own version,
-changelog and tag (`<unit>-v<version>`).
+Plugins are grouped into three folders (`core`, `golang`, `java`). The whole
+marketplace is one release and one npm package, so every plugin shares one
+version, one changelog and one tag (`harness-plugins-v<version>`).
 
 | Unit | Plugin | Purpose |
 | --- | --- | --- |
@@ -21,6 +22,18 @@ changelog and tag (`<unit>-v<version>`).
 | `core` | `review` | Correct, retro, codify, deepen, blast-radius |
 | `golang` | `golang` | Go guidance plus golangci-lint format and lint hooks |
 | `java` | `java` | Java and Spring guidance plus format, Checkstyle and PMD hooks |
+
+## Install from npm
+
+The same marketplace ships as one npm package,
+`@johnnyboy11234/harness-plugins`. It replaces the separate
+`@johnnyboy11234/harness-golang` package.
+
+```text
+npm install -g @johnnyboy11234/harness-plugins
+/plugin marketplace add "$(npm root -g)/@johnnyboy11234/harness-plugins"
+/plugin install <plugin>@harness-plugins
+```
 
 ## Moving from the old marketplaces
 
@@ -42,10 +55,10 @@ change.
 1. Create `<unit>/<plugin>/` with `.claude-plugin/plugin.json`.
 2. List it in `.claude-plugin/marketplace.json` with
    `"source": "./<unit>/<plugin>"`.
-3. For a new unit, add `<unit>/package.json`, a `release-please-config.json`
-   package entry and a `.release-please-manifest.json` version.
+3. Add the plugin to `files` in `package.json` and its `plugin.json` to
+   `extra-files` in the `release-please-config.json` entry for this folder.
 4. Run `mise run test`. The repository consistency test fails on a listed
-   plugin without a folder or metadata, or a unit without a release entry.
+   plugin without a folder, metadata, `files` entry or version sync.
 
 ## Mirror
 

@@ -25,4 +25,5 @@ is Apache-2.0).
 /plugin install router@harness-plugins
 ```
 
-The four plugins install separately and share one version.
+The four plugins install separately and share one version with every other
+plugin in the marketplace.

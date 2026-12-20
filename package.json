@@ -1,0 +1,36 @@
+{
+  "name": "@johnnyboy11234/harness-plugins",
+  "version": "0.4.0",
+  "description": "Claude Code harness plugins marketplace: router, spec, implement, review, golang, java",
+  "license": "MIT",
+  "author": "Brian Huang",
+  "keywords": [
+    "claude-code",
+    "plugins",
+    "skills",
+    "marketplace",
+    "golang",
+    "java",
+    "spring"
+  ],
+  "files": [
+    ".claude-plugin",
+    "core/router",
+    "core/spec",
+    "core/implement",
+    "core/review",
+    "core/NOTICE.md",
+    "golang/golang",
+    "golang/NOTICE.md",
+    "java/java",
+    "java/NOTICE.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brian-huanggg/Workspace.git",
+    "directory": "tools/plugins/harness-plugins"
+  }
+}
