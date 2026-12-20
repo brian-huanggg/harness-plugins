@@ -65,6 +65,12 @@ Do NOT include specific file paths or code snippets. They may end up being outda
 
 Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
 
+## Acceptance Scenarios
+
+When the feature crosses a boundary other services depend on (an API, an event, a CLI), write its behavior as Gherkin scenarios, following the `bdd` skill. Write each scenario as a `.feature` file in the repo's shared features directory, not only in the issue, and link the file from the spec. Skip this section for purely internal work.
+
+Tag each scenario with the languages that must pass it (`@go`, `@java`, `@ts`). Confirm the scenarios with the user along with the seams.
+
 ## Testing Decisions
 
 A list of testing decisions that were made. Include:

@@ -26,3 +26,14 @@ JUnit 5, AssertJ and Mockito come with `spring-boot-starter-test`. The `java` sk
   - It checks real binding without starting the application.
 - [judgment] Do not call `Thread.sleep` for async behavior. Use `Awaitility` or an injectable executor. ([Spring](https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html))
   - Sleeps make tests flaky.
+
+## Cucumber with Spring
+
+- [judgment] Run Cucumber scenarios against the real HTTP boundary with `@SpringBootTest(webEnvironment = RANDOM_PORT)`, and register it once with `@CucumberContextConfiguration` on a single class in the glue package. ([Cucumber](https://cucumber.io/docs/cucumber/state/#spring); [Spring](https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html))
+  - Cucumber has no test class of its own, so this one class gives every step the same Spring context.
+- [judgment] Do not put `@SpringBootTest` or `@ContextConfiguration` on step definition classes; keep them plain classes with constructor injection. ([Cucumber](https://cucumber.io/docs/cucumber/state/#spring))
+  - Cucumber allows only one context configuration class, and extra ones fail at startup.
+- [judgment] Drive scenarios with `TestRestTemplate` or `WebTestClient`, not `MockMvc`, so the scenario exercises the same boundary other services call. ([Spring](https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html))
+  - A scenario that bypasses the server cannot catch serialization or routing differences.
+- [judgment] Reset state in a `@Before` hook per scenario, not in step bodies. ([Cucumber](https://cucumber.io/docs/cucumber/api/#hooks))
+  - Scenarios stay independent and order does not matter.

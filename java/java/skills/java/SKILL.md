@@ -40,5 +40,6 @@ Guidance for writing Java. Enforcement is split: hooks format each edited file (
 - [generics-collections-streams](references/generics-collections-streams.md): raw types, immutable collections, streams, `var`.
 - [concurrency](references/concurrency.md): executors, virtual threads, `CompletableFuture`, shared state.
 - [testing](references/testing.md): JUnit 5, AssertJ, Mockito, test structure.
+- [bdd](references/bdd.md): Cucumber-JVM, shared Gherkin features, strict runs.
 - [api-package-design](references/api-package-design.md): packages, public surface, method signatures, Javadoc.
 - [patterns](references/patterns.md): modern idioms and the over-abstraction ban.

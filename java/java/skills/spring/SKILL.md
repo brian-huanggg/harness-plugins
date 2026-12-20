@@ -37,5 +37,5 @@ Guidance for Spring Boot code. This skill adds to the `java` skill; load both. D
 - [web](references/web.md): MVC controllers, virtual threads, `ProblemDetail`, `RestClient`, WebFlux.
 - [data-transactions](references/data-transactions.md): `@Transactional`, JPA, N+1, open-in-view.
 - [security](references/security.md): `SecurityFilterChain`, removed APIs, passwords, CSRF.
-- [testing](references/testing.md): slices, `@MockitoBean`, Testcontainers.
+- [testing](references/testing.md): slices, `@MockitoBean`, Testcontainers, Cucumber with Spring.
 - [observability](references/observability.md): Actuator, Micrometer, tracing, logging.

@@ -38,6 +38,7 @@ Break the work into **tracer bullet** tickets.
 - A completed slice is demoable or verifiable on its own
 - Each slice is sized to fit in a single fresh context window
 - Any prefactoring should be done first
+- When the spec has Gherkin scenarios (the `bdd` skill), each slice names the scenario(s) it turns green and the language tags that must pass them. One scenario per slice is the default.
 
 </vertical-slice-rules>
 
@@ -85,6 +86,7 @@ Do NOT close or modify any parent issue.
 
 - [ ] Acceptance criterion 1
 - [ ] Acceptance criterion 2
+- [ ] Scenario `<feature file> / <scenario>` passes in every tagged language (omit when the spec has no scenarios)
 
 </local-ticket-template>
 
@@ -102,6 +104,7 @@ The end-to-end behaviour this ticket makes work, from the user's perspective, no
 
 - [ ] Criterion 1
 - [ ] Criterion 2
+- [ ] Scenario `<feature file> / <scenario>` passes in every tagged language (omit when the spec has no scenarios)
 
 ## Blocked by
 

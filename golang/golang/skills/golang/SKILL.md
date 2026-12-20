@@ -33,5 +33,6 @@ Guidance for writing Go. Enforcement is split: hooks format each edited file and
 - [errors](references/errors.md): returning, wrapping, naming, and handling errors.
 - [concurrency](references/concurrency.md): goroutines, channels, contexts, mutexes.
 - [testing](references/testing.md): test structure, helpers, comparisons, parallelism.
+- [bdd](references/bdd.md): godog, shared Gherkin features, strict runs.
 - [api-package-design](references/api-package-design.md): package layout, exported API, interfaces, globals.
 - [patterns](references/patterns.md): idiomatic patterns: options, interfaces, errors, errgroup, shutdown, dependencies.
