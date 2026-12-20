@@ -1,6 +1,6 @@
 {
   "name": "@johnnyboy11234/harness-golang",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Claude Code plugin: Go guidance and enforcement (Google style, Uber gap-fills)",
   "license": "MIT",
   "repository": {
