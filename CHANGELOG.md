@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.5.0](https://github.com/brian-huanggg/Workspace/compare/harness-plugins-v0.4.0...harness-plugins-v0.5.0) (2026-12-20)
+
+
+### Features
+
+* **config-claude:** add beads tracker to skills ([#21](https://github.com/brian-huanggg/Workspace/issues/21)) ([3ce1c13](https://github.com/brian-huanggg/Workspace/commit/3ce1c13dd6a5db1d6e76c0c9e85a206216ba9034))
+* **config-harness-plugins:** add bdd skill ([#65](https://github.com/brian-huanggg/Workspace/issues/65)) ([3aaceba](https://github.com/brian-huanggg/Workspace/commit/3aacebad4e1205a2242f204e9edd794c6357ef49))
+* **config-harness-plugins:** add blast-radius ([#39](https://github.com/brian-huanggg/Workspace/issues/39)) ([d4d49e3](https://github.com/brian-huanggg/Workspace/commit/d4d49e3d3331702165716dff1acebdfb1b399d94))
+* **config-harness-plugins:** add frontend-design ([8995a29](https://github.com/brian-huanggg/Workspace/commit/8995a29ab2252a2ecbe2d9099e4cce700c47a9a4))
+* **config-harness-plugins:** add frontend-design ([5033f0d](https://github.com/brian-huanggg/Workspace/commit/5033f0df275aaae98f099eabba6b1df0d1098c08))
+* **config-harness:** merge plugin marketplaces ([#49](https://github.com/brian-huanggg/Workspace/issues/49)) ([5e98651](https://github.com/brian-huanggg/Workspace/commit/5e98651a7c2e27ea5de09450541f7dfe3548a000))
+* **config-harness:** ship one npm package ([#63](https://github.com/brian-huanggg/Workspace/issues/63)) ([b4dd224](https://github.com/brian-huanggg/Workspace/commit/b4dd224f0485dc3e4218612f9fbd5b0fb50cf932))
+
 ## [0.4.0](https://github.com/brian-huanggg/Workspace/compare/core-v0.3.0...core-v0.4.0) (2026-12-20)
 
 
