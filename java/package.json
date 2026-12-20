@@ -1,6 +1,6 @@
 {
   "name": "@johnnyboy11234/harness-java",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Claude Code plugin: Java and Spring Boot guidance and enforcement (Google Java Style, Effective Java gap-fills)",
   "license": "MIT",
   "repository": {
