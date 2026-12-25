@@ -4,11 +4,7 @@ description: Copy the plugin's bundled golangci-lint config into the current rep
 disable-model-invocation: true
 ---
 
-Run the bootstrap script and report its result to the user:
-
-```bash
-"${CLAUDE_PLUGIN_ROOT}/scripts/bootstrap.sh"
-```
+Run `../../scripts/bootstrap.sh` from the user's repository and report its result to the user. The path is relative to the directory holding this SKILL.md: resolve it to an absolute path first, and do not change into the plugin directory.
 
 The script copies the bundled golangci-lint config to the repository root as `.golangci.yml`. It refuses, and changes nothing, if any golangci-lint config already exists.
 
