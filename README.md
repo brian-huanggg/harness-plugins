@@ -1,7 +1,9 @@
-# harness-plugins
+# Harness Plugins — Give your agents new skills.
 
 One plugin marketplace for Claude and Codex. Add it once and install only the
 plugins you want.
+
+<img src="assets/banner.png" alt="Harness Plugins — Give your agents new skills." width="100%">
 
 ## Install
 
