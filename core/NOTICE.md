@@ -25,8 +25,9 @@ which is licensed under Apache-2.0. The `router` plugin is original.
   `disable-model-invocation: true` to their frontmatter (`frontend-design`
   is the Apache-2.0 modification notice). Skills marked "from" are renamed;
   `grill` merges the
-  `grill-me` wrapper into `grilling`. Each skill's `agents/openai.yaml`
-  (Codex UI metadata) was removed. `blast-radius` drops its references to
+  `grill-me` wrapper into `grilling`. Each skill's upstream
+  `agents/openai.yaml` (Codex UI metadata) was removed; the `agents/openai.yaml`
+  files here are original and only make user-started skills manual in Codex. `blast-radius` drops its references to
   `how`, `why`, `arena` and `unslop`, which are not vendored. All other copies
   are unmodified.
 - anthropics/skills:

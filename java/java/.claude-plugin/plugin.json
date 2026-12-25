@@ -1,7 +1,7 @@
 {
   "name": "java",
   "version": "0.5.2",
-  "description": "Java and Spring Boot guidance and enforcement: Google Java Style with Effective Java gap-fills, format-on-edit and lint-on-stop hooks.",
+  "description": "Java and Spring Boot guidance: Google Java Style with Effective Java gap-fills. Format and lint hooks are not included yet.",
   "author": {
     "name": "Brian Huang"
   }
