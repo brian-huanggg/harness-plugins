@@ -30,6 +30,11 @@ fix_hint() {
   esac
 }
 
+# patched_files: read an apply_patch envelope on stdin, print each path it writes.
+patched_files() {
+  sed -n -e 's/\r$//' -e 's/^\*\*\* Add File: //p' -e 's/^\*\*\* Update File: //p' -e 's/^\*\*\* Move to: //p'
+}
+
 # find_repo_config <dir>: succeed if a golangci-lint config exists at or above dir (up to the repo root).
 find_repo_config() {
   local d="$1" n

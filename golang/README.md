@@ -5,10 +5,8 @@ Style Guide (with Uber's guide for gaps) through hooks and a guidance skill.
 
 ## Install
 
-```text
-/plugin marketplace add brian-huanggg/harness-plugins
-/plugin install golang@harness-plugins
-```
+See [Install](../README.md#install) for Claude and Codex. The plugin name is
+`golang`. Codex skips the hooks until you trust them: run `codex`, then `/hooks`.
 
 Requires `go`, `golangci-lint` 2.x and `jq` on your PATH. If one is missing or
 broken, the hooks print one notice per session naming the tool and the fix. They
@@ -37,7 +35,7 @@ never block because of tooling.
 
 ## Bootstrap
 
-`/golang:bootstrap` copies the bundled config into the repo root as
+`/golang:bootstrap` (`$golang:bootstrap` in Codex) copies the bundled config into the repo root as
 `.golangci.yml`. Only you can run it. It refuses if a golangci-lint config
 already exists.
 

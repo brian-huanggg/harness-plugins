@@ -2,7 +2,7 @@ Upstream: Effective Java, 3rd ed. (cited by item number); JDK documentation and 
 
 # Concurrency
 
-Google's guide has no concurrency rules, so Effective Java and the JDK docs fill the gap. No linter checks these rules; the hooks cannot catch them.
+Google's guide has no concurrency rules, so Effective Java and the JDK docs fill the gap. No linter checks these rules.
 
 - [judgment] Do not create or manage `Thread` objects directly. Submit tasks to an `ExecutorService`. ([Effective Java Item 80](https://www.informit.com/store/effective-java-9780134685991))
   - Executors separate the task from how it runs and give you shutdown, queuing and error handling.

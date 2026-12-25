@@ -4,7 +4,7 @@
     "name": "Brian Huang"
   },
   "metadata": {
-    "description": "Harness plugins for Claude Code: workflow skills (spec, implement, review, router) plus Go and Java guidance and enforcement."
+    "description": "Harness plugins for Claude and Codex: workflow skills (spec, implement, review, router), Go guidance and enforcement, and Java guidance."
   },
   "plugins": [
     {
@@ -35,7 +35,7 @@
     {
       "name": "java",
       "source": "./java/java",
-      "description": "Java and Spring skills (naming, classes, exceptions, nulls, collections, concurrency, testing, API design, patterns, Spring Boot) plus google-java-format, Checkstyle and PMD hooks."
+      "description": "Java and Spring skills (naming, classes, exceptions, nulls, collections, concurrency, testing, API design, patterns, Spring Boot). Guidance only: format and lint hooks are not included yet."
     }
   ]
 }

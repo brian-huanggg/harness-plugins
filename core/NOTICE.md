@@ -27,8 +27,9 @@ which is licensed under Apache-2.0. The `router` plugin is original.
   is the Apache-2.0 modification notice). Skills marked "from" are renamed;
   `grill` merges the
   `grill-me` wrapper into `grilling`. Each skill's upstream
-  `agents/openai.yaml` was replaced: user-only skills carry one that only stops
-  Codex from starting them by itself. `blast-radius` drops its references to
+  `agents/openai.yaml` (Codex UI metadata) was removed; the `agents/openai.yaml`
+  files here are original and only make user-started skills manual in Codex.
+  `blast-radius` drops its references to
   `how`, `why`, `arena` and `unslop`, which are not vendored.
   `implement` is adapted: it picks between direct edits, `tdd` and `bdd`,
   checks acceptance criteria, and does not commit or run `code-review`. All

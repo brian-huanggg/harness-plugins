@@ -9,6 +9,8 @@ Copies are unmodified, except `learn`, which has local edits, `tdd` and `fronten
 drops references to skills not vendored here, `implement`, which is adapted,
 and renamed skills. See `NOTICE.md` for renames, upstream sources and licenses (MIT; `frontend-design`
 is Apache-2.0).
+Skills that only the user may start also gain an `agents/openai.yaml`, which sets
+the same rule for Codex.
 `router` is original, not vendored.
 
 | Plugin | Skills |
@@ -20,13 +22,7 @@ is Apache-2.0).
 
 ## Install
 
-```text
-/plugin marketplace add brian-huanggg/harness-plugins
-/plugin install router@harness-plugins
-/plugin install spec@harness-plugins
-/plugin install implement@harness-plugins
-/plugin install review@harness-plugins
-```
+See [Install](../README.md#install) for Claude and Codex.
 
 `/start` (in `router`) runs skills from the other three, so install all four.
 The plugins install separately and share one version with every other

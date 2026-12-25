@@ -18,7 +18,7 @@ Guidance for Spring Boot code. This skill adds to the `java` skill; load both. D
 
 ## Rule tags
 
-- `[lint:<tool>:<rule>]`: Checkstyle or PMD enforces this through the hooks. Fix what the hook reports.
+- `[lint:<tool>:<rule>]`: Checkstyle or PMD can check this rule. If the repository runs that tool, run it and fix what it reports. Otherwise apply the rule yourself.
 - `[judgment]`: no tool checks this. Apply your own judgment, using the short explanation under the rule.
 
 ## Conflicts between sources
