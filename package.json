@@ -30,7 +30,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/brian-huanggg/Workspace.git",
-    "directory": "tools/plugins/harness-plugins"
+    "url": "git+https://github.com/brian-huanggg/harness-plugins.git"
   }
 }
