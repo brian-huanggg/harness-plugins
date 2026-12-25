@@ -1,4 +1,4 @@
-# harness-plugins
+# ![Harness Plugins — Give your agents new skills.](assets/banner.png)
 
 One plugin marketplace for Claude and Codex. Add it once and install only the
 plugins you want.
