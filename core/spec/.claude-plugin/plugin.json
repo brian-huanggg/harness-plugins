@@ -1,6 +1,6 @@
 {
   "name": "spec",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Domain discussion and spec: interview, reframe, sharpen, then write spec and tickets.",
   "author": {
     "name": "Brian Huang"
