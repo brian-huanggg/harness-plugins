@@ -10,7 +10,7 @@
     {
       "name": "router",
       "source": "./core/router",
-      "description": "Thin entry point: /start recommends which harness skill fits your demand."
+      "description": "Single entry point: /start picks the lightest skill or flow for your demand and carries it out."
     },
     {
       "name": "spec",
@@ -20,7 +20,7 @@
     {
       "name": "implement",
       "source": "./core/implement",
-      "description": "Implement plans: verification skills, TDD, handoff, explain, frontend design, learn."
+      "description": "Implement tickets and changes: verification skills, TDD, BDD, codebase design, handoff, explain, frontend design, learn."
     },
     {
       "name": "review",

@@ -63,3 +63,4 @@ jobs:
       - run: npm install -g @openai/codex@0.180.0
       - run: bash tests/test_install.sh
       - run: python3 tests/test_skills.py --codex
+      - run: python3 core/tests/check_skills.py
