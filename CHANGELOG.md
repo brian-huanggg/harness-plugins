@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/brian-huanggg/harness-plugins/compare/harness-plugins-v0.5.0...harness-plugins-v0.5.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **router:** find skills in the installed marketplace ([5782c4b](https://github.com/brian-huanggg/harness-plugins/commit/5782c4b20fa17c0656ccc2c456306d791851a7e4))
+
 ## [0.5.0](https://github.com/brian-huanggg/Workspace/compare/harness-plugins-v0.4.0...harness-plugins-v0.5.0) (2026-12-20)
 
 
