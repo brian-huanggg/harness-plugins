@@ -4,12 +4,42 @@ on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 3 * * 1" # Mondays 03:17 UTC
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      golang: ${{ steps.filter.outputs.golang }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - id: filter
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          # Schedule, manual runs and an unknown base always run the Go tests.
+          case "$EVENT" in
+            pull_request) base='HEAD^1' ;; # HEAD is the PR merge commit
+            push) base="$BEFORE" ;;
+            *) base='' ;;
+          esac
+          run=true
+          if [ -n "$base" ] && git diff --quiet --no-renames "$base" HEAD -- golang .github/workflows/quality.yml; then
+            run=false
+          fi
+          echo "golang=$run" >> "$GITHUB_OUTPUT"
+
   golang-hooks:
+    needs: changes
+    if: needs.changes.outputs.golang == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6

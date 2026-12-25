@@ -1,6 +1,6 @@
 {
   "name": "java",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Java and Spring Boot guidance: Google Java Style with Effective Java gap-fills. Format and lint hooks are not included yet.",
   "author": {
     "name": "Brian Huang"
