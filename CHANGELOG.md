@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.6.0](https://github.com/brian-huanggg/harness-plugins/compare/harness-plugins-v0.5.2...harness-plugins-v0.6.0) (2026-12-25)
+
+
+### Features
+
+* **java:** add format and lint hooks, bundled configs and bootstrap ([#9](https://github.com/brian-huanggg/harness-plugins/issues/9)) ([5765ecf](https://github.com/brian-huanggg/harness-plugins/commit/5765ecfb77eb36f3c9824cd26c4aa2420f6af122))
+* **router:** make /start route and run the work ([#10](https://github.com/brian-huanggg/harness-plugins/issues/10)) ([8be44ad](https://github.com/brian-huanggg/harness-plugins/commit/8be44adc6ee82f89fdd1abfe05737df9d243c1f8))
+* support Codex and ChatGPT alongside Claude ([#6](https://github.com/brian-huanggg/harness-plugins/issues/6)) ([d612d09](https://github.com/brian-huanggg/harness-plugins/commit/d612d09646d58f68df4d67a43ecdefac5a65f427))
+
 ## [0.5.2](https://github.com/brian-huanggg/harness-plugins/compare/harness-plugins-v0.5.1...harness-plugins-v0.5.2) (2026-12-25)
 
 
