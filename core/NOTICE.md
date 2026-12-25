@@ -28,7 +28,7 @@ which is licensed under Apache-2.0. The `router` plugin is original.
   (Codex UI metadata) was removed. `blast-radius` drops its references to
   `how`, `why`, `arena` and `unslop`, which are not vendored. All other copies
   are unmodified.
-- anthropics/skills (via `vendor/plugins/anthropic-plugins`):
+- anthropics/skills:
   `frontend-design`
 - original: `start` (plugin `router`)
 

@@ -2,8 +2,7 @@
 
 The workflow plugins of the `harness-plugins` marketplace.
 
-Skills copied from `vendor/plugins/pstack`, `vendor/plugins/mattpocock-skills`
-and `vendor/plugins/anthropic-plugins`.
+Skills copied from `pstack`, `mattpocock-skills` and `anthropics/skills`.
 Copies are unmodified, except `tdd` and `frontend-design`, which add
 `disable-model-invocation: true` to their frontmatter, `blast-radius`, which
 drops references to skills not vendored here, and renamed skills. See

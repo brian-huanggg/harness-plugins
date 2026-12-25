@@ -7,7 +7,7 @@ The user describes what they want. Recommend the best-fitting skill. Do not run 
 
 ## Steps
 
-1. Discover skills. Use Glob and Read, not Bash. Read the `name:` and `description:` frontmatter of every `SKILL.md` matching `/Users/rong/Workspace/tools/plugins/harness-plugins/core/*/skills/*/SKILL.md`. A skill missing from the table below: judge it by its description and say the table is out of date.
+1. Discover skills. Use Glob and Read, not Bash. Read the `name:` and `description:` frontmatter of every `SKILL.md` matching `/Users/rong/Workspace/plugins/harness-plugins/core/*/skills/*/SKILL.md`. A skill missing from the table below: judge it by its description and say the table is out of date.
 2. Match the demand against the purposes below.
 3. Reply in the format below.
 
