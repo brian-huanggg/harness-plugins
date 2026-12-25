@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.2](https://github.com/brian-huanggg/harness-plugins/compare/harness-plugins-v0.5.1...harness-plugins-v0.5.2) (2026-12-25)
+
+
+### Features
+
+* **implement:** add learn skill for Socratic tutoring ([#3](https://github.com/brian-huanggg/harness-plugins/issues/3)) ([fa82358](https://github.com/brian-huanggg/harness-plugins/commit/fa823581980218feab6cd8d4113064efece7e5d1))
+
 ## [0.5.1](https://github.com/brian-huanggg/harness-plugins/compare/harness-plugins-v0.5.0...harness-plugins-v0.5.1) (2026-12-25)
 
 
