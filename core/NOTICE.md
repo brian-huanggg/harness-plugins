@@ -17,7 +17,8 @@ which is licensed under Apache-2.0. The `router` plugin is original.
 
 - mattpocock/skills: `grill` (from `grill-me`, `grilling`), `spec` (from
   `to-spec`), `tickets` (from `to-tickets`), `handoff`, `tdd`, `deepen`
-  (from `improve-codebase-architecture`), `retro`
+  (from `improve-codebase-architecture`), `retro`, `codebase-design`,
+  `implement`
 - pstack: `restate` (from `in-your-own-words`), `reframe`, `sharpen`,
   `explain` (from `bro`), `verifier` (from `create-verification-skill`),
   `correct`, `codify` (from `no-prose`), `blast-radius`
@@ -25,10 +26,13 @@ which is licensed under Apache-2.0. The `router` plugin is original.
   `disable-model-invocation: true` to their frontmatter (`frontend-design`
   is the Apache-2.0 modification notice). Skills marked "from" are renamed;
   `grill` merges the
-  `grill-me` wrapper into `grilling`. Each skill's `agents/openai.yaml`
-  (Codex UI metadata) was removed. `blast-radius` drops its references to
-  `how`, `why`, `arena` and `unslop`, which are not vendored. All other copies
-  are unmodified.
+  `grill-me` wrapper into `grilling`. Each skill's upstream
+  `agents/openai.yaml` was replaced: user-only skills carry one that only stops
+  Codex from starting them by itself. `blast-radius` drops its references to
+  `how`, `why`, `arena` and `unslop`, which are not vendored.
+  `implement` is adapted: it picks between direct edits, `tdd` and `bdd`,
+  checks acceptance criteria, and does not commit or run `code-review`. All
+  other copies are unmodified.
 - anthropics/skills:
   `frontend-design`
 - janestreet/agent_skills: `learn` (renamed from

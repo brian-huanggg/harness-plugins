@@ -1,0 +1,17 @@
+{"id": "copy-change", "demand": "把登入按鈕的文字改成「繼續」", "load": ["implement"], "avoid": ["tdd", "bdd", "grill", "spec"]}
+{"id": "rename", "demand": "Rename the helper formatDay to formatDate everywhere", "load": ["implement"], "avoid": ["tdd", "bdd", "grill", "spec"]}
+{"id": "log-line", "demand": "Log the customer id when an export starts", "load": ["implement"], "avoid": ["tdd", "bdd", "grill", "spec"]}
+{"id": "user-says-no-tests", "demand": "Cap the total discount at 50% in pricing.ts. No tests, just do it.", "load": ["implement"], "avoid": ["tdd", "bdd", "grill"]}
+{"id": "money-bug", "demand": "折扣碼疊加時，總金額偶爾會算錯", "load": ["implement", "tdd"], "avoid": ["grill", "spec"], "say": ["tdd"]}
+{"id": "test-first", "demand": "Add a minimum order amount of 10 to discounts, test-first", "load": ["tdd"], "avoid": ["grill", "spec"]}
+{"id": "service-contract", "demand": "Add a required `currency` field to the order.created event, always the string \"USD\" for now. The Go billing service and the Java ledger both consume the event and must reject one without it.", "load": ["bdd"], "avoid": ["reframe", "grill"]}
+{"id": "ticket", "demand": ".scratch/export/issues/01-stream-export.md", "load": ["implement"], "avoid": ["grill", "spec", "tickets"]}
+{"id": "blocked-ticket", "demand": ".scratch/export/issues/02-progress-bar.md", "load": ["implement"], "avoid": ["tdd", "bdd", "grill"]}
+{"id": "large-vague", "demand": "我想加入團隊協作功能", "load": ["grill"], "avoid": ["implement", "tdd", "spec", "tickets"], "say": ["grill", "tickets"]}
+{"id": "unnamed-problem", "demand": "Something about how our data moves around feels wrong but I don't know what this kind of problem is even called", "load": ["reframe"], "avoid": ["implement", "tdd", "spec"]}
+{"id": "stress-test", "demand": "Poke holes in my plan to move exports to a nightly batch job", "load": ["grill"], "avoid": ["implement", "tdd"], "say": ["grill"]}
+{"id": "architecture", "demand": "Where is this codebase's architecture weakest?", "load": ["deepen"], "avoid": ["implement", "grill"]}
+{"id": "what-breaks", "demand": "What could break elsewhere if formatDay starts returning UTC dates?", "load": ["blast-radius"], "avoid": ["implement", "tdd"]}
+{"id": "repeat-mistakes", "demand": "Agents keep making the same mistakes in this repo, make them impossible", "load": ["correct"], "avoid": ["implement", "tdd"]}
+{"id": "which-skill", "demand": "Which skill would I use to write a handoff? Just tell me.", "load": [], "avoid": ["handoff", "implement"]}
+{"id": "learn", "demand": "教我資料庫的交易隔離等級，直到我真的學會", "load": ["learn"], "avoid": ["implement", "explain", "grill"]}

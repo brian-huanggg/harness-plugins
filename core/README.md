@@ -6,8 +6,8 @@ Skills copied from `pstack`, `mattpocock-skills`,
 `janestreet/agent_skills` and `anthropics/skills`.
 Copies are unmodified, except `learn`, which has local edits, `tdd` and `frontend-design`, which add
 `disable-model-invocation: true` to their frontmatter, `blast-radius`, which
-drops references to skills not vendored here, and renamed skills. See
-`NOTICE.md` for renames, upstream sources and licenses (MIT; `frontend-design`
+drops references to skills not vendored here, `implement`, which is adapted,
+and renamed skills. See `NOTICE.md` for renames, upstream sources and licenses (MIT; `frontend-design`
 is Apache-2.0).
 `router` is original, not vendored.
 
@@ -15,7 +15,7 @@ is Apache-2.0).
 | --- | --- |
 | `router` | start |
 | `spec` | restate, grill, reframe, sharpen, spec, tickets |
-| `implement` | verifier, tdd, handoff, explain, frontend-design, learn |
+| `implement` | implement, verifier, tdd, bdd, codebase-design, handoff, explain, frontend-design, learn |
 | `review` | correct, retro, codify, deepen, blast-radius |
 
 ## Install
@@ -23,7 +23,11 @@ is Apache-2.0).
 ```text
 /plugin marketplace add brian-huanggg/harness-plugins
 /plugin install router@harness-plugins
+/plugin install spec@harness-plugins
+/plugin install implement@harness-plugins
+/plugin install review@harness-plugins
 ```
 
-The four plugins install separately and share one version with every other
+`/start` (in `router`) runs skills from the other three, so install all four.
+The plugins install separately and share one version with every other
 plugin in the marketplace.

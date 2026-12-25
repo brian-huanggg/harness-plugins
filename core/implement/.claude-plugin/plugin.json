@@ -1,7 +1,7 @@
 {
   "name": "implement",
   "version": "0.5.2",
-  "description": "Implement plans: verification skills, TDD, handoff, explain, learn.",
+  "description": "Implement tickets and changes: verification skills, TDD, BDD, codebase design, handoff, explain, learn.",
   "author": {
     "name": "Brian Huang"
   }

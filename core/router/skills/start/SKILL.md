@@ -1,56 +1,92 @@
 ---
 name: start
-description: "Recommend which harness skill best fits the user's demand. Advisory only: never runs the chosen skill. Use for /start, or when the user forgets a skill name or asks which skill to use."
+description: "Single entry point: take any demand, pick the lightest skill or flow that fits, and carry it out. Use for /start."
+argument-hint: "What you want done, or a ticket reference"
+disable-model-invocation: true
+allowed-tools: Read(~/.claude/plugins/**), Read(~/.claude/skills/**), Read(~/.agents/skills/**)
 ---
 
-The user describes what they want. Recommend the best-fitting skill. Do not run it.
+# Start
 
-## Steps
+The user says what they want. Pick the route, say it briefly, then do the work. They should never need to know another skill's name.
 
-1. Discover skills. Use Glob and Read, not Bash. Read the `name:` and `description:` frontmatter of every `SKILL.md` matching `~/.claude/plugins/marketplaces/harness-plugins/core/*/skills/*/SKILL.md` (expand `~` to the home directory). A skill missing from the table below: judge it by its description and say the table is out of date.
-2. Match the demand against the purposes below.
-3. Reply in the format below.
+## 1. Pick the route
 
-## Purposes
+Judge by intent first, then by how much is undecided and how costly a mistake is. Size alone decides nothing: a one-line change can be risky and a huge rename can be mechanical. Look at the code when the demand is about code.
 
-Pick by what the user wants to get out of the skill.
-
-| Skill | Purpose: use when the user wants to... |
+| Demand | Route |
 | --- | --- |
-| `restate` | check the agent understood their goal: it restates goals and problem back |
-| `grill` | stress-test a plan or design through a relentless interview |
-| `reframe` | find better words for what they build: expert and neighboring-field terms, then a rewritten description |
-| `sharpen` | make a task deeper, not bigger, and get a rewritten prompt |
-| `spec` | turn the conversation so far into a spec in the issue tracker, no interview |
-| `tickets` | split a plan or spec into tickets with blocking edges, published to the tracker |
-| `tdd` | build a feature or fix a bug test-first (red-green-refactor) |
-| `bdd` | define behavior as shared Gherkin scenarios and drive it with an outer scenario loop plus TDD (Go, Java, TypeScript) |
-| `frontend-design` | design or restyle UI with a distinctive visual direction instead of templated defaults |
-| `verifier` | give a repo a project-local skill that drives the app like a user to prove behavior |
-| `handoff` | compact the conversation into a document another agent can pick up |
-| `explain` | get the agent's last message restated in plain language, no jargon |
-| `learn` | be taught or quizzed on a topic until they master it |
-| `correct` | stop repeated agent mistakes: turn each into architecture, type, lint, or test guards |
-| `retro` | run a retrospective on the session and improve the agent's environment |
-| `codify` | replace enforceable prose rules with code, types, lints, tests; prune the rest |
-| `deepen` | find architecture deepening opportunities, see an HTML report, then grill on one |
-| `blast-radius` | find what a change could break outside the diff, and prove the one safety fact by running code |
+| Matches one purpose in the skill table | that skill alone |
+| Clear change, feature or bug, or a ticket reference | `implement` |
+| A decision that changes what gets built is still open | `grill`, then `implement` |
+| The user cannot name the problem itself | `reframe`, then `grill` |
+| Too big for one session | `grill` if decisions are open, then `spec`, then `tickets`, then stop |
+| A change whose effects outside the diff are unclear | add `blast-radius` after `implement` |
 
-## Output
+- Prefer the lighter route when two fit. Most demands are just `implement`, which itself decides whether tests are worth it.
+- For a ticket, load `implement` right away: it fetches the ticket and handles blockers.
+- Look up facts yourself. Ask one question only when the answer would change the route.
+- The user's word wins: "just do it", "no tests" or "let's discuss first" overrides the table.
+- With no demand, use the conversation. If that is empty too, ask what they want to do.
+- If they only ask which skill fits, or how `/start` works, answer in two sentences and run nothing.
 
-Exactly these bullets, nothing after the last one:
+## 2. Open
 
-- **Top pick:** `/<skill>` (`<plugin>`). One line: the purpose it serves for this demand.
-- **Runner-up:** `/<skill>`. One line: why it fits less.
-- **Overlap note:** only when both picks serve similar purposes (e.g. `restate` vs `explain`). One line on the difference.
+Write the opening in the user's language before you load the first skill, then continue without waiting for approval.
 
-No text after the last bullet. Do not say you did not run the skill, do not comment on the table, do not describe discovery. Mention the table only to say it is out of date.
+Text between tool calls may never reach the user. So when the flow first stops for them, with `grill`'s questions or `tdd`'s seams, that message starts with the opening again, above whatever the skill's own format asks for.
 
-## Rules
+- **Small and clear, or a ticket:** one line with what you will do.
+- **Ordinary feature or bug:** three lines.
+  - **Goal:** the outcome they need, including what you inferred. Do not paraphrase the request: a restatement that adds nothing cannot expose a misunderstanding.
+  - **Approach:** based on code you have read. If the cause is unknown, say how you will find it instead of guessing a fix.
+  - **Flow:** the skills in order, and why.
+- **Large or vague:** three lines, then `grill` does the confirming.
+  - **Goal:** as above.
+  - **Undecided:** the decisions that shape the work.
+  - **Flow:** every step to the end, such as "`grill` → `spec` → `tickets`, then stop; each ticket gets its own session".
 
-- Advisory only. Never invoke the recommended skill, even if the user says "yes". Tell them to type the command.
-- Ask one clarifying question only when the demand is truly ambiguous. Otherwise answer.
-- If nothing fits, say so in one line and stop. Do not offer other help or force a match.
-- If the demand needs two skills in order, Top pick is the first. Runner-up is the next step, labeled "then".
-- If the user asks how `/start` works, answer in two sentences. Do not recommend a skill.
-- Do not recommend `/start` itself.
+Do not list skills you rejected or show scores.
+
+## 3. Run
+
+Load each skill by reading its `SKILL.md` when its step begins, and follow it as if the user had started it. Do not start it with a skill tool: most are user-only and would be refused.
+
+Find the file from this skill's base directory. Take the first case that applies:
+
+1. **Source checkout** (the base directory ends in `core/router/skills/start`): `../../../<plugin>/skills/<skill>/SKILL.md`.
+2. **Installed plugin with a record** (`../../../../../../installed_plugins.json` exists): `skills/<skill>/SKILL.md` under the `installPath` of `<plugin>@harness-plugins`. With several entries, prefer the one for this project, then `user`. A plugin the record does not list is not installed, even if its files are still on disk.
+3. **Installed plugin without a record** (the base directory is `.../harness-plugins/router/<version>/skills/start`): `../../../../<plugin>/<version>/skills/<skill>/SKILL.md`, same version only.
+4. **Copied by hand** (anything else): `../<skill>/SKILL.md`, then `.claude/skills/` and `.agents/skills/` in the project, then in the home directory.
+
+Do not search wider: old versions stay on disk and look valid. If the skill is not there, stop and tell the user to install its plugin, with `/plugin install <plugin>@harness-plugins` in Claude Code or `codex plugin add <plugin>@harness-plugins` in Codex. If the file cannot be read, say so and stop. Never improvise a skill from memory.
+
+- Resolve a skill's relative links from its own folder.
+- Keep every confirmation the skill asks for. Add none of your own between steps.
+- If the route turns out wrong, say why in one line and switch.
+- After `tickets`, stop. Name the tickets that can start now and tell the user to open a new session with `/start <ticket>`.
+
+## Skills
+
+| Skill | Plugin | Purpose: the user wants to... |
+| --- | --- | --- |
+| `restate` | `spec` | check the agent understood their goal |
+| `grill` | `spec` | stress-test a plan or settle open decisions through an interview |
+| `reframe` | `spec` | find the expert words for what they are building |
+| `sharpen` | `spec` | get a deeper, not bigger, version of a task as a rewritten prompt |
+| `spec` | `spec` | turn the conversation so far into a spec in the tracker |
+| `tickets` | `spec` | split a plan or spec into tickets with blocking edges |
+| `implement` | `implement` | build a ticket, feature, fix or small change |
+| `tdd` | `implement` | build something explicitly test-first |
+| `bdd` | `implement` | define behavior as Gherkin scenarios shared across services |
+| `codebase-design` | `implement` | design a module's interface or decide where a seam goes |
+| `frontend-design` | `implement` | design or restyle UI with a distinctive visual direction |
+| `verifier` | `implement` | give a repo a skill that drives the app like a user to prove behavior |
+| `handoff` | `implement` | write up the conversation for another agent to continue |
+| `explain` | `implement` | get the last message again in plain language |
+| `learn` | `implement` | be taught or quizzed on a topic until they master it |
+| `correct` | `review` | stop mistakes agents keep repeating in this repo |
+| `retro` | `review` | look back on a session and improve the agent's environment |
+| `codify` | `review` | replace prose rules with code, types, lints and tests |
+| `deepen` | `review` | find architecture improvements across a codebase |
+| `blast-radius` | `review` | find what a change could break elsewhere, with proof |

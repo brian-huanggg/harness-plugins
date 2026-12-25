@@ -16,12 +16,36 @@ version, one changelog and one tag (`harness-plugins-v<version>`).
 
 | Unit | Plugin | Purpose |
 | --- | --- | --- |
-| `core` | `router` | `/start` recommends which harness skill fits your demand |
+| `core` | `router` | `/start` picks the lightest skill or flow for your demand and carries it out |
 | `core` | `spec` | Interview, reframe, sharpen, then write spec and tickets |
-| `core` | `implement` | Verification, TDD, BDD, handoff, explain, frontend design, learn |
+| `core` | `implement` | Implement tickets and changes, verification, TDD, BDD, codebase design, handoff, explain, frontend design, learn |
 | `core` | `review` | Correct, retro, codify, deepen, blast-radius |
 | `golang` | `golang` | Go guidance plus golangci-lint format and lint hooks |
 | `java` | `java` | Java and Spring guidance plus format, Checkstyle and PMD hooks |
+
+In Codex, the same marketplace works:
+
+```text
+codex plugin marketplace add brian-huanggg/harness-plugins
+codex plugin add <plugin>@harness-plugins
+```
+
+## Start here
+
+`/start` is the only command you need to remember. Say what you want, or pass a
+ticket:
+
+```text
+/start Change the login button text to "Continue"
+/start Totals are sometimes wrong when discount codes stack
+/start #12
+```
+
+It says how it will handle the demand, then does it. Small changes are made
+directly, riskier ones go test-first, vague ones start with an interview, and
+large ones become tickets that you `/start` one per session. Install `spec`,
+`implement` and `review` too, since `/start` runs their skills. Every skill
+still works on its own command. In Codex, pick `start` with `$` or `/skills`.
 
 ## Install from npm
 
@@ -50,6 +74,16 @@ Edit plugins in this repository. The Go hook tests need Go, `golangci-lint`
 
 ```text
 bash golang/tests/run.sh
+```
+
+For the core skills, the first command checks metadata, the `/start` table and
+references between skills. The second runs the `/start` routing cases through
+your `claude` CLI, which costs tokens, so run it after changing `/start` or
+`/implement`:
+
+```text
+python3 core/tests/check_skills.py
+python3 core/tests/route.py
 ```
 
 Merges to `main` with Conventional Commit messages make release-please open a
