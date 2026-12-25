@@ -1,6 +1,6 @@
 {
   "name": "@johnnyboy11234/harness-plugins",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Claude Code harness plugins marketplace: router, spec, implement, review, golang, java",
   "license": "MIT",
   "author": "Brian Huang",
