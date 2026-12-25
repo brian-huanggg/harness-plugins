@@ -8,7 +8,7 @@ Upstream: Google Java Style Guide (no published revision; text retrieved 2026-12
   - Mixed families make tools disagree about what is nullable.
 - [judgment] Put `@Nullable` on the type, directly before it: `@Nullable String name`, `List<@Nullable String>`. Use `@Nullable` instead of a nullable `Optional`. ([JSpecify](https://jspecify.dev/docs/user-guide/))
   - JSpecify annotations are type-use annotations, so their position matters. Google also places type-use annotations right before the type. ([Google](https://google.github.io/styleguide/javaguide.html#s4.8.5.1-type-use-annotation-style))
-- [judgment] Enforce nullness at build time with NullAway in JSpecify mode through Error Prone. ([NullAway](https://github.com/uber/NullAway/wiki/JSpecify-Support))
+- [judgment] Enforce nullness at build time with NullAway in JSpecify mode through Error Prone. The `bootstrap` skill prints the snippet. ([NullAway](https://github.com/uber/NullAway/wiki/JSpecify-Support))
   - Annotations without a checker are documentation that drifts.
 - [judgment] Use `Optional` only as a method return type, to say "there may be no result". Do not use it for fields, parameters, or collection elements. ([Effective Java Item 55](https://www.informit.com/store/effective-java-9780134685991))
   - Optional as a parameter forces callers to wrap, and a null Optional is worse than no Optional.
