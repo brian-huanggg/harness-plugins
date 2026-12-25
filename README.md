@@ -18,7 +18,7 @@ version, one changelog and one tag (`harness-plugins-v<version>`).
 | --- | --- | --- |
 | `core` | `router` | `/start` recommends which harness skill fits your demand |
 | `core` | `spec` | Interview, reframe, sharpen, then write spec and tickets |
-| `core` | `implement` | Verification, TDD, BDD, handoff, explain, frontend design |
+| `core` | `implement` | Verification, TDD, BDD, handoff, explain, frontend design, learn |
 | `core` | `review` | Correct, retro, codify, deepen, blast-radius |
 | `golang` | `golang` | Go guidance plus golangci-lint format and lint hooks |
 | `java` | `java` | Java and Spring guidance plus format, Checkstyle and PMD hooks |
