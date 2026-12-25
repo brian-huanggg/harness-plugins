@@ -5,7 +5,7 @@ description: Idiomatic modern Java guidance following Google's Java Style Guide,
 
 # Java guidance
 
-Guidance for writing Java. This plugin ships no format or lint hooks yet, so nothing checks these rules for you unless the repository runs its own tools.
+Guidance for writing Java. Enforcement is split: hooks format each edited file (only in repos that opted in) and run Checkstyle and PMD on changed lines when you try to stop. This skill covers what those tools cannot check.
 
 ## Ground rules
 
@@ -17,14 +17,14 @@ Guidance for writing Java. This plugin ships no format or lint hooks yet, so not
 
 ## Rule tags
 
-- `[lint:<tool>:<rule>]`: Checkstyle or PMD can check this rule. If the repository runs that tool, run it and fix what it reports. Otherwise apply the rule yourself.
+- `[lint:<tool>:<rule>]`: Checkstyle or PMD enforces this through the hooks. Do not reason about it. Fix what the hook reports. If a notice says the tool is missing or was skipped, apply the rule yourself.
 - `[judgment]`: no tool checks this. Apply your own judgment, using the short explanation under the rule.
 
 ## Conflicts between sources
 
 | Rule | Winner | Reason |
 | --- | --- | --- |
-| Formatting and layout | Google (2-space indent, 100 columns), unless the repo's formatter says otherwise | Google is explicit. Never reformat by hand against the repo's style. |
+| Formatting and layout | Google (2-space indent, 100 columns), unless the repo's formatter says otherwise | Google is explicit. The formatter hook only runs where the repo opted in, so never reformat by hand against the repo's style. |
 | Test method names | Google allows underscores in test names; use them only if the repo does | Google permits them for readability. Repo convention decides. |
 | Static imports | Static members of utility classes are fine (for example AssertJ `assertThat`); never static-import classes | Google forbids static import for nested classes only. |
 | Builders | Constructor or record by default; builder past about 4 optional parameters | Effective Java Item 2 recommends builders for many parameters. Google is silent, and small types do not need the machinery. |

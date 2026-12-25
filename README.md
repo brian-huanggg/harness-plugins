@@ -48,7 +48,7 @@ The ChatGPT desktop app shares this setup. Restart it after installing.
 
 ## What works where
 
-| | Skills | Go hooks | Start a skill |
+| | Skills | Go and Java hooks | Start a skill |
 | --- | --- | --- | --- |
 | Claude Code, Claude Desktop Code tab | yes | yes | `/spec:grill` |
 | Claude Desktop Cowork | yes | yes | `/spec:grill` |
@@ -72,7 +72,7 @@ version, one changelog and one tag (`harness-plugins-v<version>`).
 | `core` | `implement` | Verification, TDD, BDD, handoff, explain, frontend design, learn |
 | `core` | `review` | Correct, retro, codify, deepen, blast-radius |
 | `golang` | `golang` | Go guidance plus golangci-lint format and lint hooks |
-| `java` | `java` | Java and Spring guidance (no hooks yet) |
+| `java` | `java` | Java and Spring guidance plus format, Checkstyle and PMD hooks |
 
 ## Install from npm
 
@@ -106,10 +106,12 @@ keep a skill working in both:
 ## Development and releases
 
 Edit plugins in this repository. The Go hook tests need Go, `golangci-lint`
-2.15.0 and `jq`:
+2.15.0 and `jq`. The Java hook tests need `jq`, and also run google-java-format,
+Checkstyle and PMD when all three are on your PATH:
 
 ```bash
 bash golang/tests/run.sh
+bash java/tests/run.sh
 bash tests/test_install.sh
 python3 tests/test_skills.py --codex
 ```

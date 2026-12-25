@@ -23,6 +23,36 @@ jobs:
           install-only: true
       - run: bash golang/tests/run.sh
 
+  java-hooks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Install google-java-format, Checkstyle and PMD
+        run: |
+          mkdir -p "$RUNNER_TEMP/java-tools/bin"
+          cd "$RUNNER_TEMP/java-tools"
+          curl -fsSLO https://github.com/google/google-java-format/releases/download/v2.0.0/google-java-format-2.0.0-all-deps.jar
+          curl -fsSLO https://github.com/checkstyle/checkstyle/releases/download/checkstyle-14.5.0/checkstyle-14.5.0-all.jar
+          curl -fsSLO https://github.com/pmd/pmd/releases/download/pmd_releases%2F7.30.0/pmd-dist-7.30.0-bin.zip
+          sha256sum -c <<'EOF'
+          c78feb48c549fa7114b7ea11db3b456808f7b371ffe84e6643a44dd2f9588639  google-java-format-2.0.0-all-deps.jar
+          7c0244e749b5265b0ee0c5af17b9eedfe89cb67224b7b25403953d0fa98f2b01  checkstyle-14.5.0-all.jar
+          14fbf34dbcb51e895e27c33898cd6d7e9d028b1cc22ae23a5e8b100f7538446e  pmd-dist-7.30.0-bin.zip
+          EOF
+          unzip -q pmd-dist-7.30.0-bin.zip
+          printf '#!/bin/sh\nexec java -jar "%s" "$@"\n' "$PWD/google-java-format-2.0.0-all-deps.jar" >bin/google-java-format
+          printf '#!/bin/sh\nexec java -jar "%s" "$@"\n' "$PWD/checkstyle-14.5.0-all.jar" >bin/checkstyle
+          printf '#!/bin/sh\nexec "%s" "$@"\n' "$PWD/pmd-bin-7.30.0/bin/pmd" >bin/pmd
+          chmod +x bin/*
+          echo "$PWD/bin" >>"$GITHUB_PATH"
+      - run: bash java/tests/run.sh
+        env:
+          REQUIRE_JAVA_TOOLS: 1
+
   compatibility:
     runs-on: ubuntu-latest
     steps:
