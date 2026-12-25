@@ -29,6 +29,7 @@ Pick by what the user wants to get out of the skill.
 | `verifier` | give a repo a project-local skill that drives the app like a user to prove behavior |
 | `handoff` | compact the conversation into a document another agent can pick up |
 | `explain` | get the agent's last message restated in plain language, no jargon |
+| `learn` | be taught or quizzed on a topic until they master it |
 | `correct` | stop repeated agent mistakes: turn each into architecture, type, lint, or test guards |
 | `retro` | run a retrospective on the session and improve the agent's environment |
 | `codify` | replace enforceable prose rules with code, types, lints, tests; prune the rest |

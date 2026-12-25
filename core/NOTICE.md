@@ -10,6 +10,7 @@ which is licensed under Apache-2.0. The `router` plugin is original.
 | --- | --- | --- |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | (c) 2026 Matt Pocock | `349eb107553f051004ac8fb48323ba4e0e804193` |
 | [anthropics/skills](https://github.com/anthropics/skills) | (c) Anthropic, PBC; Apache-2.0, see `implement/skills/frontend-design/LICENSE.txt` | `c82f95bc9d46711013adb11f692bcd915f559ce0` |
+| [janestreet/agent_skills](https://github.com/janestreet/agent_skills) | (c) 2026 Jane Street Group, LLC | `45a7e47ad18b692e0df94df5619bc38b482f3d51` |
 | [backnotprop/pstack](https://github.com/backnotprop/pstack), mirror of [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack) | (c) 2026 Lauren Tan | `9e96163f882f3d9450a116ad7567c189a986ac3a` |
 
 ## Skill origins
@@ -30,11 +31,16 @@ which is licensed under Apache-2.0. The `router` plugin is original.
   are unmodified.
 - anthropics/skills:
   `frontend-design`
+- janestreet/agent_skills: `learn` (renamed from
+  `socratic-tutor`). Local changes: shortens the description and adds
+  learning-intent and Chinese trigger phrases, marks unconfirmed levels as
+  provisional, records passed checks in "save state", and adds a "stop"
+  command. Adds optional interactive pages (`references/`), which are original.
 - original: `start` (plugin `router`)
 
 ## License text
 
-The mattpocock and pstack upstreams use the same MIT terms, shown once per
+The mattpocock, pstack and janestreet upstreams use the same MIT terms, shown once per
 copyright holder. `frontend-design` keeps its own Apache-2.0 `LICENSE.txt`.
 
 ### Matt Pocock
@@ -49,7 +55,13 @@ MIT License
 
 Copyright (c) 2026 Lauren Tan
 
-### Terms (apply to both)
+### Jane Street
+
+MIT License
+
+Copyright (c) 2026 Jane Street Group, LLC
+
+### Terms (apply to all three)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
