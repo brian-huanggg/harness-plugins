@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.1](https://github.com/brian-huanggg/harness-plugins/compare/harness-plugins-v0.6.0...harness-plugins-v0.6.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* remove stale per-plugin changelogs ([#13](https://github.com/brian-huanggg/harness-plugins/issues/13)) ([f0b2c1d](https://github.com/brian-huanggg/harness-plugins/commit/f0b2c1d7bfa4d6ebe4342369711b7d18ad4938b5))
+
 ## [0.6.0](https://github.com/brian-huanggg/harness-plugins/compare/harness-plugins-v0.5.2...harness-plugins-v0.6.0) (2026-12-25)
 
 

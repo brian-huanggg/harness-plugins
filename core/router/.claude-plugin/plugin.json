@@ -1,6 +1,6 @@
 {
   "name": "router",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Single entry point: /start picks the lightest skill or flow for your demand and carries it out.",
   "author": {
     "name": "Brian Huang"
